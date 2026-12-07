@@ -17,11 +17,11 @@ const PRODUCTS = {
 
   
   educativos: [
-    { id: "guayllabamba", name: "Institución Educativa Guayllabamba", logo: "img/logos/institucion1-logo.png", uniformes: { deportivo: "img/uniformes/institucion1-deportivo.jpg", lunes: "img/uniformes/institucion1-lunes.jpg", diario: "img/uniformes/institucion1-diario.jpg" } },
-    { id: "sfq", name: "Institución Educativa SFQ", logo: "img/logos/institucion2-logo.jpg", uniformes: { deportivo: "img/uniformes/institucion2-deportivo.jpg", lunes: "img/uniformes/institucion2-lunes.jpg", diario: "img/uniformes/institucion2-diario.jpg" } },
-    { id: "ingapirca", name: "Institución Educativa Ingapirca", logo: "img/logos/institucion3-logo.jpg", uniformes: { deportivo: "img/uniformes/institucion3-deportivo.jpg", lunes: "img/uniformes/institucion3-lunes.jpg", diario: "img/uniformes/institucion3-diario.jpg" } },
-    { id: "ascazubi", name: "Institución Educativa Ascázubi", logo: "img/logos/institucion4-logo.jpg", uniformes: { deportivo: "img/uniformes/institucion4-deportivo.jpg", lunes: "img/uniformes/institucion4-lunes.jpg", diario: "img/uniformes/institucion4-diario.jpg" } },
-    { id: "luis-pasteur", name: "Institución Educativa Luis Pasteur", logo: "", uniformes: { deportivo: "img/uniformes/institucion5-deportivo.jpg", lunes: "img/uniformes/institucion5-lunes.jpg", diario: "img/uniformes/institucion5-diario.jpg" } },
+    { id: "guayllabamba", name: "Institución Educativa Guayllabamba", logo: "img/logos/institucion1-logo.jpg", uniformes: { deportivo: "img/uniformes/institucion1-deportivo.jpg", lunes: "img/uniformes/institucion1-lunes.jpg", diario: "img/uniformes/institucion1-diario.jpg" } },
+    { id: "sfq", name: "Institución Educativa SFQ", logo: "img/logos/institucion2-logo.png", uniformes: { deportivo: "img/uniformes/institucion2-deportivo.jpg", lunes: "img/uniformes/institucion2-lunes.jpg", diario: "img/uniformes/institucion2-diario.jpg" } },
+    { id: "ingapirca", name: "Institución Educativa Ingapirca", logo: "img/logos/institucion3-logo.png", uniformes: { deportivo: "img/uniformes/institucion3-deportivo.jpg", lunes: "img/uniformes/institucion3-lunes.jpg", diario: "img/uniformes/institucion3-diario.jpg" } },
+    { id: "ascazubi", name: "Institución Educativa Ascázubi", logo: "img/logos/institucion4-logo.png", uniformes: { deportivo: "img/uniformes/institucion4-deportivo.jpg", lunes: "img/uniformes/institucion4-lunes.jpg", diario: "img/uniformes/institucion4-diario.jpg" } },
+    { id: "luis-pasteur", name: "Institución Educativa Luis Pasteur", logo: "img/logos/institucion5-logo.png", uniformes: { deportivo: "img/uniformes/institucion5-deportivo.jpg", lunes: "img/uniformes/institucion5-lunes.jpg", diario: "img/uniformes/institucion5-diario.jpg" } },
     { id: "junin", name: "Institución Educativa Junín", logo: "", uniformes: { deportivo: "img/uniformes/institucion6-deportivo.jpg", lunes: "img/uniformes/institucion6-lunes.jpg", diario: "img/uniformes/institucion6-diario.jpg" } },
   ].map((p, i) => ({
     ...p,
