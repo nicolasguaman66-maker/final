@@ -30,6 +30,27 @@ const INSTITUCIONES = [
 ];
 const TIPOS_UNIFORME = ['deportivo' => 'Uniforme deportivo', 'lunes' => 'Uniforme día lunes', 'diario' => 'Uniforme diario'];
 
+/* Secciones de "Uniformes deportivos" y "Otros": id => [nombre, fotos del álbum por defecto].
+   El id debe ser el mismo que en PRODUCTS de script.js. Sin esto el panel quedaría vacío cuando
+   todavía no existe data/contenido.json (por ejemplo en una instalación nueva desde Git). */
+const SECCIONES_BASE = [
+    'deportivos' => [
+        'futbol' => ['Uniformes de fútbol', [
+            'img/deportivos/futbol/futbol1.jpg', 'img/deportivos/futbol/futbol2.jpg', 'img/deportivos/futbol/futbol3.jpg',
+            'img/deportivos/futbol/futbol4.jpg', 'img/deportivos/futbol/futbol5.jpg', 'img/deportivos/futbol/futbol6.jpg']],
+        'camisetas' => ['Camisetas deportivas', [
+            'img/deportivos/camisetas/camiseta1.jpg', 'img/deportivos/camisetas/camiseta2.jpg', 'img/deportivos/camisetas/camiseta3.jpg',
+            'img/deportivos/camisetas/camiseta4.jpg', 'img/deportivos/camisetas/camiseta5.jpg', 'img/deportivos/camisetas/camiseta6.jpg']],
+        'chompas-promocion' => ['Chompas de promoción', []],
+        'chompas-chaquetas' => ['Conjuntos deportivos', []],
+    ],
+    'otros' => [
+        'gorras-accesorios' => ['Gorras y accesorios', []],
+        'estandartes' => ['Estandartes deportivos y bandas de madrina', []],
+        'balones' => ['Balones', []],
+    ],
+];
+
 const HERO_MAX = 8;   // máximo de fotos en el fondo del inicio
 
 /* ---------------- Utilidades ---------------- */
@@ -50,8 +71,20 @@ function guardar_json(string $file, $data): bool {
 function contenido(): array {
     $d = leer_json(DATA_FILE, []);
     $d['secciones'] = $d['secciones'] ?? [];
-    $d['secciones']['deportivos'] = $d['secciones']['deportivos'] ?? [];
-    $d['secciones']['otros'] = $d['secciones']['otros'] ?? [];
+    // Deportivos y Otros: se completan las secciones que falten y el nombre siempre sale de SECCIONES_BASE
+    foreach (SECCIONES_BASE as $grupo => $base) {
+        $guardadas = [];
+        foreach (($d['secciones'][$grupo] ?? []) as $s) $guardadas[$s['id'] ?? ''] = $s;
+        $lista = [];
+        foreach ($base as $id => [$nombre, $fotosBase]) {
+            $s = $guardadas[$id] ?? [];
+            $s['id'] = $id; $s['nombre'] = $nombre;
+            $s['fotos'] = array_values(is_array($s['fotos'] ?? null) ? $s['fotos'] : $fotosBase);
+            $lista[] = $s; unset($guardadas[$id]);
+        }
+        foreach ($guardadas as $s) if (!empty($s['id'])) $lista[] = $s;   // secciones guardadas antes: no se pierden
+        $d['secciones'][$grupo] = $lista;
+    }
     // Instituciones: se completan las que todavía no estén guardadas
     $guardadas = [];
     foreach (($d['secciones']['educativos'] ?? []) as $s) $guardadas[$s['id'] ?? ''] = $s;

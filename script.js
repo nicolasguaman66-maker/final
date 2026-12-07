@@ -54,12 +54,12 @@ const PRODUCTS = {
         "img/deportivos/camisetas/camiseta6.jpg",
       ] },
     { id: "chompas-promocion", name: "Chompas de promoción",  desc: "Chompas personalizadas para promociones y graduados, con nombre, curso y año.", icon: "shirt", fotos: [] },
-    { id: "chompas-chaquetas", name: "Chompas y chaquetas",    desc: "Chaquetas deportivas para delegaciones, clubes y organizaciones.", icon: "shirt", fotos: [] },
+    { id: "chompas-chaquetas", name: "Conjuntos deportivos", desc: "Conjuntos deportivos de calentador y chompa, hechos a la medida y personalizados con tu escudo, nombre y colores.", icon: "shirt", fotos: [] },
   ].map((p, i) => ({ ...p, image: `img/portadas/dep-${p.id}.jpg`, chip: "Deportivo", colors: [["#7c2d12"], ["#1c1917"], ["#0a0a0a"]][i % 3] })),
   /* Otros: igual que en deportivos, las fotos se manejan desde el panel. */
   otros: [
     { id: "gorras-accesorios", name: "Gorras y accesorios", image: "img/portadas/otros-gorras.jpg",   desc: "Gorras y complementos personalizados con tu logo o diseño.", icon: "bag", fotos: [] },
-    { id: "estandartes", name: "Estandartes madrinas", image: "img/portadas/otros-madrinas.jpg",  desc: "Estandartes para madrinas de desfiles, inauguraciones y eventos, con el escudo de tu equipo o institución.", icon: "award", fotos: [] },
+    { id: "estandartes", name: "Estandartes deportivos y bandas de madrina", image: "img/portadas/otros-madrinas.jpg",  desc: "Estandartes deportivos y bandas de madrina personalizados para desfiles, inauguraciones y campeonatos, con el escudo de tu equipo o institución.", icon: "award", fotos: [] },
     { id: "balones", name: "Balones", image: "img/portadas/otros-balones.jpg",                 desc: "Balones para tu equipo o institución, ideales para entrenamientos y campeonatos.", icon: "trophy", fotos: [] },
   ].map((p, i) => ({ ...p, chip: "Otros", colors: [["#0a0a0a"], ["#9a3412"]][i % 2] })),
 };
