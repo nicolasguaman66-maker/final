@@ -8,7 +8,7 @@ const CONFIG = {
     // Enlaces de respaldo. Lo normal es ponerlos desde el panel (pestaña "Redes sociales").
     // Si ambos quedan vacíos, el icono correspondiente no se muestra en la página.
     facebook:  "",
-    instagram: "",
+    tiktok:    "",
   },
 };
 
@@ -420,8 +420,8 @@ const PRODUCTS = {
     }).join("");
   }
 
-  /* ----- Redes sociales: solo se aceptan enlaces reales de Facebook / Instagram ----- */
-  const SOCIAL_HOSTS = { facebook: ["facebook.com", "fb.com", "fb.me"], instagram: ["instagram.com"] };
+  /* ----- Redes sociales: solo se aceptan enlaces reales de Facebook / TikTok ----- */
+  const SOCIAL_HOSTS = { facebook: ["facebook.com", "fb.com", "fb.me"], tiktok: ["tiktok.com"] };
   function validSocial(net, url) {
     try {
       const u = new URL(url);

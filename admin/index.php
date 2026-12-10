@@ -97,7 +97,7 @@ function contenido(): array {
     }
     $d['secciones']['educativos'] = $edu;
     $d['promociones'] = $d['promociones'] ?? [];
-    $d['redes'] = array_merge(['facebook' => '', 'instagram' => ''], is_array($d['redes'] ?? null) ? $d['redes'] : []);
+    $d['redes'] = array_merge(['facebook' => '', 'tiktok' => ''], is_array($d['redes'] ?? null) ? $d['redes'] : []);
     $d['hero'] = is_array($d['hero'] ?? null) ? array_values(array_filter($d['hero'], 'is_string')) : [];
     return $d;
 }
@@ -338,7 +338,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     /* --- Redes sociales --- */
     if ($accion === 'redes_guardar') {
-        $dominios = ['facebook' => ['facebook.com', 'fb.com', 'fb.me'], 'instagram' => ['instagram.com']];
+        $dominios = ['facebook' => ['facebook.com', 'fb.com', 'fb.me'], 'tiktok' => ['tiktok.com']];
         $res = []; $errs = [];
         foreach ($dominios as $red => $hosts) {
             $u = trim(mb_substr((string)($_POST[$red] ?? ''), 0, 300));
@@ -347,7 +347,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $host = preg_replace('/^(www|m|web)\./', '', strtolower((string)parse_url($u, PHP_URL_HOST)));
             $ok = false;
             foreach ($hosts as $h) if ($host === $h || substr($host, -strlen('.' . $h)) === '.' . $h) $ok = true;
-            if (!$ok || !filter_var($u, FILTER_VALIDATE_URL)) { $errs[] = 'el enlace de ' . ucfirst($red) . ' no es válido (debe ser una dirección de ' . $hosts[0] . ')'; continue; }
+            if (!$ok || !filter_var($u, FILTER_VALIDATE_URL)) { $errs[] = 'el enlace de ' . ['facebook' => 'Facebook', 'tiktok' => 'TikTok'][$red] . ' no es válido (debe ser una dirección de ' . $hosts[0] . ')'; continue; }
             $res[$red] = $u;
         }
         if ($errs) { flash('error', 'No se guardó: ' . implode('; ', $errs) . '.'); ir('tab=redes'); }
@@ -649,11 +649,11 @@ function ranura_foto(string $csrf, string $tab, string $sid, string $etq, ?strin
 
     <?php elseif ($tab === 'redes'): $r = $d['redes'] ?? []; ?>
       <h1>Redes sociales</h1>
-      <p class="hint">Pega el enlace de tu página de Facebook y de tu perfil de Instagram. Los iconos del pie de la página llevarán a esas direcciones. Si dejas un campo vacío, ese icono no se muestra.</p>
+      <p class="hint">Pega el enlace de tu página de Facebook y de tu perfil de TikTok. Los iconos del pie de la página llevarán a esas direcciones. Si dejas un campo vacío, ese icono no se muestra.</p>
       <form class="box form form--narrow" method="post" action="index.php?tab=redes"><?= campo_csrf($csrf) ?>
         <input type="hidden" name="accion" value="redes_guardar">
         <label>Facebook<input type="text" name="facebook" maxlength="300" value="<?= e($r['facebook'] ?? '') ?>" placeholder="https://www.facebook.com/tu-pagina"></label>
-        <label>Instagram<input type="text" name="instagram" maxlength="300" value="<?= e($r['instagram'] ?? '') ?>" placeholder="https://www.instagram.com/tu-usuario"></label>
+        <label>TikTok<input type="text" name="tiktok" maxlength="300" value="<?= e($r['tiktok'] ?? '') ?>" placeholder="https://www.tiktok.com/@tu-usuario"></label>
         <button class="btn btn--primary" type="submit">Guardar</button>
       </form>
 

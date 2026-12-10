@@ -16,7 +16,7 @@ Se publica en **Hostinger** (necesita PHP para el panel de administración).
 - **Uniformes escolares**: portada/escudo de cada institución y las fotos de sus 3 uniformes (deportivo, lunes, diario).
 - **Uniformes deportivos** y **Otros**: portada de cada tarjeta y fotos de "Ver productos" (subir, ordenar, eliminar).
 - **Fondo del inicio**: fotos de deportistas que cambian solas de fondo en la portada (máx. 8).
-- **Redes sociales**: enlaces de Facebook e Instagram (si un campo queda vacío, el icono no se muestra).
+- **Redes sociales**: enlaces de Facebook y TikTok (si un campo queda vacío, el icono no se muestra).
 - **Promociones**: crear, editar, ocultar, eliminar (con fechas de vigencia).
 
 ## Qué sigue en el código
